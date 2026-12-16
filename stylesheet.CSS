@@ -1,0 +1,374 @@
+/* ==================================================
+   BASE
+================================================== */
+* { box-sizing: border-box; }
+
+html {
+    min-height: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px; /* keeps the sticky nav from covering a tab */
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #fff;
+    background: linear-gradient(135deg, #7b2ff7, #b44fe0, #f107a3);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: cover;
+    }
+body {
+    font-family: 'Georgia', Arial, sans-serif;
+}
+
+.wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px 40px;
+}
+
+h1, h2, h3 { margin: 0; line-height: 1.2; }
+p { margin: 0 0 10px; }
+
+/* ==================================================
+   THEME: glass boxes with the animated rainbow border
+================================================== */
+section,
+header {
+    --tint: rgba(120, 40, 200, 0.35);
+    position: relative;
+    margin: 18px;
+    border: 1px solid transparent;
+    border-top: 2px solid rgba(255, 255, 255, 0.8);
+    border-left: 2px solid rgba(255, 255, 255, 0.6);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    border-right: 1px solid rgba(255, 255, 255, 0.15);
+    background:
+        linear-gradient(var(--tint), var(--tint)) padding-box,
+        linear-gradient(90deg, #ff6ec4, #7873f5, #4ade80, #facc15, #ff6ec4) border-box;
+    background-size: 100% 100%, 300% 100%;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow:
+        0 0 8px rgba(255, 255, 255, 0.5),
+        0 0 20px rgba(241, 7, 163, 0.5),
+        inset 0 0 12px rgba(255, 255, 255, 0.15);
+    outline: 1px solid rgba(255, 255, 255, 0.35);
+    outline-offset: 5px;
+    animation: borderMove 6s linear infinite;
+}
+
+@keyframes borderMove {
+    to { background-position: 0 0, 300% 0; }
+}
+
+section { padding: 15px 20px; border-radius: 40px 10px 40px 10px; }
+
+/* darker tint on the big text boxes so words stay easy to read */
+.card { --tint: rgba(88, 22, 165, 0.6); }
+
+/* ==================================================
+   NAV (sticky, always visible)
+================================================== */
+header {
+    position: sticky;
+    top: 10px;
+    z-index: 20;
+    border-radius: 25px;
+}
+
+nav {
+    display: flex;
+    padding: 4px;
+}
+
+nav a {
+    flex: 1;
+    padding: 10px 0;
+    text-align: center;
+    color: white;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 999px;
+    transition: color 0.3s ease, background 0.3s ease;
+}
+
+nav a:hover { color: #ffd6f5; }
+
+/* highlight the tab you are on */
+body:not(:has(#user:target, #photos:target)) nav a[href="#calabarzon"],
+body:has(#user:target) nav a[href="#user"],
+body:has(#photos:target) nav a[href="#photos"] {
+    background: rgba(255, 255, 255, 0.22);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+}
+
+/* ==================================================
+   HERO (title box, lives inside the CALABARZON tab)
+================================================== */
+.hero {
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.hero .tag {
+    display: inline-block;
+    padding: 5px 16px;
+    margin-bottom: 14px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50px;
+}
+
+.hero h1 {
+    font-size: 2.4rem;
+    letter-spacing: 4px;
+    text-shadow: 0 0 18px rgba(255, 255, 255, 0.5);
+}
+
+.hero h1 span {
+    display: block;
+    font-size: 1.6rem;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, #fff, #ffd6f5, #c9b6ff, #fff);
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: none;
+    animation: shimmer 5s linear infinite;
+}
+
+.hero p {
+    max-width: 520px;
+    margin: 14px auto 0;
+    font-size: 1rem;
+    opacity: 0.95;
+}
+
+@keyframes shimmer {
+    to { background-position: 250% 0; }
+}
+
+/* ==================================================
+   TABS: USER / PHOTOS / CALABARZON (main)
+   Only one shows at a time.
+================================================== */
+.tab { display: none; }
+
+.tab:target {
+    display: block;
+    animation: borderMove 6s linear infinite, fadeIn 0.5s ease;
+}
+
+/* CALABARZON is the main tab, so it shows by default */
+#calabarzon { display: block; }
+
+/* ...and hides when USER or PHOTOS is open */
+#user:target ~ #calabarzon,
+#photos:target ~ #calabarzon {
+    display: none;
+}
+body:has(#user:target) #calabarzon,
+body:has(#photos:target) #calabarzon {
+    display: none;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.close {
+    position: absolute;
+    top: 16px;
+    right: 24px;
+    color: white;
+    text-decoration: none;
+    font-size: 1.2rem;
+}
+.close:hover { color: #ffd6f5; }
+
+.tab > h2 {
+    font-size: 1.6rem;
+    letter-spacing: 3px;
+    margin-bottom: 14px;
+}
+
+/* ==================================================
+   USER TAB
+================================================== */
+.profile {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 8px 20px;
+    max-width: 560px;
+}
+.profile dt { font-weight: bold; color: #ffd6f5; }
+.profile dd { margin: 0; }
+
+/* ==================================================
+   PHOTOS TAB
+================================================== */
+.gallery .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+.gallery figure {
+    margin: 0;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 16px;
+    transition: transform 0.3s;
+}
+
+.gallery figure:hover { transform: translateY(-6px); }
+
+.gallery figure img {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.gallery figcaption {
+    margin-top: 10px;
+    text-align: center;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+/* ==================================================
+   CALABARZON TAB (main)
+================================================== */
+.welcome {
+    padding: 36px 32px;
+    text-align: center;
+}
+.welcome h1 {
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    margin-bottom: 16px;
+}
+.welcome .lead {
+    max-width: 60ch;
+    margin: 0 auto;
+}
+
+.intro {
+    max-width: 60ch;
+    margin: 28px auto 0;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.35);
+    text-align: left;
+}
+.intro h2 { font-size: 1.4rem; margin-bottom: 12px; }
+.intro p { margin: 0 0 12px; }
+
+/* province buttons */
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 18px;
+}
+.buttons button {
+    padding: 10px 20px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 999px;
+    transition: background 0.2s;
+}
+.buttons button:hover { background: rgba(255, 255, 255, 0.35); }
+.buttons button.active { background: white; color: darkorchid; }
+
+/* province explanation box (hidden until a button is clicked) */
+.explain { display: none; padding: 28px 32px; }
+.explain.open { display: block; }
+
+.panel { display: none; }
+.panel.show { display: block; }
+.panel h3 { font-size: 1.6rem; margin-bottom: 10px; }
+.panel p { margin: 0; }
+
+/* closing message */
+.closing { padding: 32px 28px; text-align: center; }
+.closing p { max-width: 62ch; margin: 0 auto 14px; }
+.closing .pride { font-size: 1.4rem; font-weight: bold; margin-bottom: 0; }
+
+@media (max-width: 560px) {
+    .welcome, .closing { padding: 28px 20px; }
+    .hero h1 { font-size: 1.8rem; letter-spacing: 2px; }
+    .hero h1 span { font-size: 1.2rem; letter-spacing: 4px; }
+}
+/* ==================================================
+   PHOTO ZOOM (click a photo to see it alone)
+================================================== */
+.gallery figure img { cursor: zoom-in; }
+
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(30, 5, 60, 0.88);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    cursor: zoom-out;
+}
+
+.lightbox.open {
+    display: flex;
+    animation: fadeIn 0.25s ease;
+}
+
+.lightbox img {
+    max-width: 90vw;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 0 0 24px rgba(241, 7, 163, 0.5);
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 18px;
+    right: 24px;
+    padding: 4px 10px;
+    font-size: 1.8rem;
+    color: #fff;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+.lightbox-close:hover { color: #ffd6f5; }
+
+footer {
+    background-color: #222;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
